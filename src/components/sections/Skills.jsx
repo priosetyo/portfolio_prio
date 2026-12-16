@@ -12,8 +12,8 @@ export function Skills({ settings, onOpenDetailModal }) {
     {
       icon: 'analytics',
       category: 'Social Media Analytics',
-      name: 'Instagram PR Value & Engagement Calculator',
-      desc: 'Kalkulator interaktif estimasi nilai komersial (USD/IDR), Engagement Rate, komparasi CPV Reels, & simulasi What-If.',
+      name: 'Instagram PR Value, EMV, Reach & Engagement Calculator',
+      desc: 'Dashboard analitik valuasi PR (Power-Law), Sentiment-Adjusted EMV, Reach Bulanan, Engagement Rate (4 perspektif), & metodologi AMEC.',
       level: 'Interactive Tool',
       percent: 'Buka Tool →',
       width: '100%',
