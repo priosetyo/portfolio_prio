@@ -1,20 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DEFAULT_SECTION_HEADERS } from '../../lib/queries';
+import { PRValueCalculatorModal } from './PRValueCalculatorModal';
 
 export function Skills({ settings, onOpenDetailModal }) {
+  const [isPRCalculatorOpen, setIsPRCalculatorOpen] = useState(false);
   const sectionHeader = {
     ...DEFAULT_SECTION_HEADERS.skills,
     ...(settings?.section_headers?.skills || {})
   };
   const tools = [
     {
-      icon: 'layers',
-      category: 'UI / Spatial System',
-      name: 'Figma Spatials',
-      desc: 'Enterprise design tokens, massive spatial prototypes, and corporate guideline documentation.',
-      level: 'Proficiency: Expert',
-      percent: '98%',
-      width: '98%'
+      icon: 'analytics',
+      category: 'Social Media Analytics',
+      name: 'Instagram PR Value & Engagement Calculator',
+      desc: 'Kalkulator interaktif estimasi nilai komersial (USD/IDR), Engagement Rate, komparasi CPV Reels, & simulasi What-If.',
+      level: 'Interactive Tool',
+      percent: 'Buka Tool →',
+      width: '100%',
+      isInteractiveTool: true
     },
     {
       icon: 'view_in_ar',
@@ -194,6 +197,19 @@ export function Skills({ settings, onOpenDetailModal }) {
             <div
               key={t.name}
               className="card-motion group"
+              onClick={t.isInteractiveTool ? () => setIsPRCalculatorOpen(true) : undefined}
+              role={t.isInteractiveTool ? 'button' : undefined}
+              tabIndex={t.isInteractiveTool ? 0 : undefined}
+              onKeyDown={
+                t.isInteractiveTool
+                  ? (e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setIsPRCalculatorOpen(true);
+                      }
+                    }
+                  : undefined
+              }
               style={{
                 padding: '1.5rem',
                 borderRadius: 'var(--radius-3xl)',
@@ -203,6 +219,7 @@ export function Skills({ settings, onOpenDetailModal }) {
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                cursor: t.isInteractiveTool ? 'pointer' : 'default',
                 transition: 'all 350ms ease'
               }}
               onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(0, 82, 155, 0.4)')}
@@ -441,6 +458,10 @@ export function Skills({ settings, onOpenDetailModal }) {
           }
         }
       `}</style>
+      <PRValueCalculatorModal
+        isOpen={isPRCalculatorOpen}
+        onClose={() => setIsPRCalculatorOpen(false)}
+      />
     </section>
   );
 }
